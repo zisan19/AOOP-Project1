@@ -1,0 +1,22 @@
+/* project_login.css - Page-specific styles for login.html */
+
+.message {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 5px;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}

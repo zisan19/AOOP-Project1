@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Register - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="https://cdn.lineicons.com/5.0/lineicons.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="custom.css" />
+  </head>
+  <body class="font-sans">
+    <div
+      class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden"
+    >
+      <!-- Background overlay -->
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
+      <div
+        class="absolute inset-0 bg-[url('edu_image.jpg')] bg-cover bg-center opacity-20 z-0"
+      ></div>
+
+      <!-- Navbar -->
+      <nav
+        class="bg-gradient-to-r from-slate-900/95 to-blue-900/95 backdrop-blur-lg border-b border-white/10 shadow-2xl"
+      >
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-20">
+            <div class="flex items-center">
+              <a href="index.html">
+                <span
+                  class="brand-gradient text-2xl sm:text-3xl font-extrabold tracking-tight"
+                  >AI Resume Analyzer</span
+                >
+              </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+              <a
+                href="index.html"
+                class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-all duration-300 hover:bg-white/10 rounded-lg"
+                >Home</a
+              >
+              <a
+                href="login.html"
+                class="text-gray-300 hover:text-white px-4 py-2 text-sm font-medium transition-all duration-300 hover:bg-white/10 rounded-lg ml-4"
+                >Login</a
+              >
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Registration Form -->
+      <div
+        class="flex items-center justify-center min-h-screen py-16 px-6 sm:px-10 lg:px-12 relative z-10 auth-container"
+      >
+        <div class="max-w-2xl w-full space-y-10">
+          <div
+            class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-10 animate-fade-in auth-card auth-card-lg"
+          >
+            <!-- Header -->
+            <div class="text-center mb-8">
+              <h2 class="text-3xl font-bold text-white mb-2">Join AI Resume Analyzer</h2>
+              <p class="text-gray-300">
+                Create your account and start learning
+              </p>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="space-y-6">
+              <!-- Name Fields -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    for="firstName"
+                    class="block text-sm font-medium text-gray-300 mb-2"
+                    >First Name</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <i class="fas fa-user text-gray-400"></i>
+                    </div>
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      required
+                      class="form-input pl-10"
+                      placeholder="First name"
+                    />
+                  </div>
+                  <div id="firstName-error" class="hidden"></div>
+                </div>
+
+                <div>
+                  <label
+                    for="lastName"
+                    class="block text-sm font-medium text-gray-300 mb-2"
+                    >Last Name</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <i class="fas fa-user text-gray-400"></i>
+                    </div>
+                    <input
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      required
+                      class="form-input pl-10"
+                      placeholder="Last name"
+                    />
+                  </div>
+                  <div id="lastName-error" class="hidden"></div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-medium text-gray-300 mb-2"
+                  >Email Address</label
+                >
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                  >
+                    <i class="fas fa-envelope text-gray-400"></i>
+                  </div>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    class="form-input pl-10"
+                    placeholder="Enter your email"
+                  />
+                </div>
+                <div id="email-error" class="hidden"></div>
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label
+                  for="phone"
+                  class="block text-sm font-medium text-gray-300 mb-2"
+                  >Phone Number</label
+                >
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                  >
+                    <i class="fas fa-phone text-gray-400"></i>
+                  </div>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    class="form-input pl-10"
+                    placeholder="Enter your phone number"
+                  />
+                </div>
+                <div id="phone-error" class="hidden"></div>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <label
+                  for="password"
+                  class="block text-sm font-medium text-gray-300 mb-2"
+                  >Password</label
+                >
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                  >
+                    <i class="fas fa-lock text-gray-400"></i>
+                  </div>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required
+                    class="form-input pl-10 pr-12"
+                    placeholder="Create a strong password"
+                  />
+                  <button
+                    type="button"
+                    id="togglePassword"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  >
+                    <i
+                      class="fas fa-eye text-gray-400 hover:text-white transition-colors duration-200"
+                    ></i>
+                  </button>
+                </div>
+                <div id="password-error" class="hidden"></div>
+                <div class="mt-2 text-xs text-gray-400">
+                  Password must be at least 8 characters with uppercase,
+                  lowercase, and number
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div>
+                <label
+                  for="confirmPassword"
+                  class="block text-sm font-medium text-gray-300 mb-2"
+                  >Confirm Password</label
+                >
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                  >
+                    <i class="fas fa-lock text-gray-400"></i>
+                  </div>
+                  <input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    required
+                    class="form-input pl-10 pr-12"
+                    placeholder="Confirm your password"
+                  />
+                  <button
+                    type="button"
+                    id="toggleConfirmPassword"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  >
+                    <i
+                      class="fas fa-eye text-gray-400 hover:text-white transition-colors duration-200"
+                    ></i>
+                  </button>
+                </div>
+                <div id="confirmPassword-error" class="hidden"></div>
+              </div>
+
+              <!-- Terms and Conditions -->
+              <div class="flex items-center">
+                <input
+                  id="terms"
+                  name="terms"
+                  type="checkbox"
+                  required
+                  class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded bg-white/10 border-white/20"
+                />
+                <label for="terms" class="ml-2 block text-sm text-gray-300">
+                  I agree to the
+                  <a
+                    href="#"
+                    class="text-blue-400 hover:text-blue-300 transition-colors duration-200"
+                    >Terms and Conditions</a
+                  >
+                  and
+                  <a
+                    href="#"
+                    class="text-blue-400 hover:text-blue-300 transition-colors duration-200"
+                    >Privacy Policy</a
+                  >
+                </label>
+              </div>
+              <div id="terms-error" class="hidden"></div>
+
+              <!-- Submit Button -->
+              <div>
+                <button
+                  type="submit"
+                  id="registerBtn"
+                  class="group relative w-full flex justify-center text-sm font-medium rounded-lg text-white btn-primary"
+                >
+                  Create Account
+                </button>
+              </div>
+
+              <div class="text-center">
+                <p class="text-gray-300">
+                  Already have an account?
+                  <a
+                    href="login.html"
+                    class="font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200"
+                  >
+                    Sign in here
+                  </a>
+                </p>
+              </div>
+            </form>
+
+            <!-- Social Registration -->
+            <div class="mt-8">
+              <div class="relative">
+                <div class="absolute inset-0 flex items-center">
+                  <div class="w-full border-t border-white/20"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                  <span class="px-2 bg-transparent text-gray-300"
+                    >Or sign up with</span
+                  >
+                </div>
+              </div>
+
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <button
+                  class="w-full inline-flex justify-center py-2 px-4 border border-white/20 rounded-lg shadow-sm bg-white/10 text-sm font-medium text-white hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
+                >
+                  <i class="fab fa-google text-lg"></i>
+                  <span class="ml-2">Google</span>
+                </button>
+                <button
+                  class="w-full inline-flex justify-center py-2 px-4 border border-white/20 rounded-lg shadow-sm bg-white/10 text-sm font-medium text-white hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
+                >
+                  <i class="fab fa-facebook-f text-lg"></i>
+                  <span class="ml-2">Facebook</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="relative z-10 border-t border-white/10 bg-slate-900/60 backdrop-blur-md"
+    >
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 text-gray-300">
+          <!-- Brand blurb -->
+          <div>
+            <div
+              class="brand-gradient text-2xl font-extrabold tracking-tight mb-3"
+            >
+              AI Resume Analyzer
+            </div>
+            <p class="text-sm leading-relaxed">
+              Analyze your resume with AI. Get scores, skill insights, and suggestions to improve your career.
+            </p>
+          </div>
+
+          <!-- Explore links -->
+          <div>
+            <h3 class="text-white font-semibold mb-3">Explore</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a
+                  href="index.html#about"
+                  class="hover:text-white transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#contact"
+                  class="hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">FAQ</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Resources -->
+          <div>
+            <h3 class="text-white font-semibold mb-3">Resources</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a
+                  href="AI-Resume-Analyzer.pdf"
+                  class="hover:text-white transition-colors"
+                  >Brochure (PDF)</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Terms of Use</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Help Center</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact & Social -->
+          <div>
+            <h3 class="text-white font-semibold mb-3">Get in touch</h3>
+            <p class="text-sm">Email</p>
+            <a
+              href="mailto:support@airesumeanalyzer.com"
+              class="text-blue-300 hover:text-blue-200 text-sm"
+              >support@airesumeanalyzer.com</a
+            >
+            <div class="flex items-center gap-5 mt-5">
+              <a
+                href="#"
+                class="hover:text-blue-400 transition-colors"
+                aria-label="Facebook"
+                ><i class="lni lni-facebook text-xl"></i
+              ></a>
+              <a
+                href="#"
+                class="hover:text-pink-400 transition-colors"
+                aria-label="Instagram"
+                ><i class="lni lni-instagram text-xl"></i
+              ></a>
+              <a
+                href="#"
+                class="hover:text-gray-400 transition-colors"
+                aria-label="X"
+                ><i class="lni lni-x text-xl"></i
+              ></a>
+              <a
+                href="#"
+                class="hover:text-green-400 transition-colors"
+                aria-label="Share"
+                ><i class="lni lni-share-1-circle text-xl"></i
+              ></a>
+              <a
+                href="#"
+                class="hover:text-yellow-400 transition-colors"
+                aria-label="Info"
+                ><i class="fa-solid fa-circle-info text-xl"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-400 text-sm"
+        >
+          <p>© <span id="year"></span> AI Resume Analyzer. All rights reserved.</p>
+          <div class="flex items-center gap-4">
+            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+            <span class="opacity-50">•</span>
+            <a href="#" class="hover:text-white transition-colors">Terms</a>
+            <span class="opacity-50">•</span>
+            <a
+              href="index.html#contact"
+              class="hover:text-white transition-colors"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </div>
+      <script>
+        const yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      </script>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // Registration form validation
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = {
+            firstName: document.getElementById("firstName").value,
+            lastName: document.getElementById("lastName").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            password: document.getElementById("password").value,
+            confirmPassword: document.getElementById("confirmPassword").value,
+            terms: document.getElementById("terms").checked,
+          };
+
+          const registerBtn = document.getElementById("registerBtn");
+
+          // Reset all errors
+          [
+            "firstName",
+            "lastName",
+            "email",
+            "phone",
+            "password",
+            "confirmPassword",
+            "terms",
+          ].forEach((field) => {
+            hideError(field + "-error");
+          });
+
+          let isValid = true;
+
+          // Validate first name
+          if (!formData.firstName.trim()) {
+            showError("firstName-error", "First name is required");
+            isValid = false;
+          }
+
+          // Validate last name
+          if (!formData.lastName.trim()) {
+            showError("lastName-error", "Last name is required");
+            isValid = false;
+          }
+
+          // Validate email
+          if (!formData.email) {
+            showError("email-error", "Email is required");
+            isValid = false;
+          } else if (!validateEmail(formData.email)) {
+            showError("email-error", "Please enter a valid email address");
+            isValid = false;
+          }
+
+          // Validate password
+          if (!formData.password) {
+            showError("password-error", "Password is required");
+            isValid = false;
+          } else if (!validatePassword(formData.password)) {
+            showError("password-error", "Password must meet the requirements");
+            isValid = false;
+          }
+
+          // Validate confirm password
+          if (!formData.confirmPassword) {
+            showError("confirmPassword-error", "Please confirm your password");
+            isValid = false;
+          } else if (formData.password !== formData.confirmPassword) {
+            showError("confirmPassword-error", "Passwords do not match");
+            isValid = false;
+          }
+
+          // Validate terms
+          if (!formData.terms) {
+            showError(
+              "terms-error",
+              "You must agree to the terms and conditions"
+            );
+            isValid = false;
+          }
+
+          if (isValid) {
+            const hideLoading = showLoading(registerBtn);
+
+            // Simulate API call
+            setTimeout(() => {
+              hideLoading();
+              showSuccess(
+                "Registration successful! Please check your email to verify your account."
+              );
+
+              setTimeout(() => {
+                window.location.href = "login.html";
+              }, 2000);
+            }, 2500);
+          }
+        });
+
+      // Toggle password visibility
+      document
+        .getElementById("togglePassword")
+        .addEventListener("click", function () {
+          const passwordField = document.getElementById("password");
+          const icon = this.querySelector("i");
+
+          if (passwordField.type === "password") {
+            passwordField.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+          } else {
+            passwordField.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+          }
+        });
+
+      document
+        .getElementById("toggleConfirmPassword")
+        .addEventListener("click", function () {
+          const confirmPasswordField =
+            document.getElementById("confirmPassword");
+          const icon = this.querySelector("i");
+
+          if (confirmPasswordField.type === "password") {
+            confirmPasswordField.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+          } else {
+            confirmPasswordField.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+          }
+        });
+
+      // Real-time password strength indicator
+      document
+        .getElementById("password")
+        .addEventListener("input", function () {
+          const password = this.value;
+          const errorDiv = document.getElementById("password-error");
+
+          if (password.length > 0 && !validatePassword(password)) {
+            errorDiv.textContent =
+              "Password must be at least 8 characters with uppercase, lowercase, and number";
+            errorDiv.classList.remove("hidden");
+            errorDiv.classList.add("text-yellow-400");
+            errorDiv.classList.remove("text-red-400");
+          } else if (password.length > 0) {
+            errorDiv.textContent = "Strong password!";
+            errorDiv.classList.remove("hidden");
+            errorDiv.classList.add("text-green-400");
+            errorDiv.classList.remove("text-red-400", "text-yellow-400");
+          } else {
+            errorDiv.classList.add("hidden");
+          }
+        });
+    </script>
+  </body>
+</html>

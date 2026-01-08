@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="custom.css">
+    <link rel="stylesheet" href="../src/styles/project_upload.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <h1 class="nav-title">AI Resume Analyzer</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+        </div>
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <main class="upload-container">
+        <h2>Upload Your Resume</h2>
+        <p>Upload your resume in PDF or DOCX format for analysis.</p>
+        <form id="upload-form" enctype="multipart/form-data">
+            <div class="upload-area">
+                <input type="file" id="resume-file" name="resume" accept=".pdf,.docx" required>
+                <label for="resume-file" class="upload-label">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Click to select or drag and drop your resume file</div>
+                </label>
+            </div>
+            <button type="submit" class="upload-btn">Analyze Resume</button>
+        </form>
+        <div id="upload-status" class="upload-status"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 AI Resume Analyzer. All rights reserved.</p>
+    </footer>
+
+    <script src="../src/lib/api.js"></script>
+    <script src="../src/pages/project_upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="custom.css">
+    <link rel="stylesheet" href="../src/styles/project_result.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <h1 class="nav-title">AI Resume Analyzer</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+        </div>
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html">Home</a>
+            <a href="upload.html">Upload</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <main class="result-container">
+        <h2>Resume Analysis Result</h2>
+        <div id="result-content">
+            <div class="score-section">
+                <h3>Overall Score</h3>
+                <div class="score-display">
+                    <div class="score-circle" id="overall-score">0%</div>
+                </div>
+            </div>
+            <div class="skills-section">
+                <h3>Extracted Skills</h3>
+                <div id="extracted-skills" class="skills-list"></div>
+            </div>
+            <div class="missing-section">
+                <h3>Missing Skills</h3>
+                <div id="missing-skills" class="skills-list"></div>
+            </div>
+            <div class="suggestions-section">
+                <h3>Suggestions</h3>
+                <ul id="suggestions-list" class="suggestions-list"></ul>
+            </div>
+        </div>
+        <button id="download-report" class="download-btn">Download Report</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 AI Resume Analyzer. All rights reserved.</p>
+    </footer>
+
+    <script src="../src/pages/project_result.js"></script>
+</body>
+</html>
